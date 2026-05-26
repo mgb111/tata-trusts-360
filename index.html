@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>majorbeam × Tata Trusts, Virtual Site Visits</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0e1c15;
+  --paper: #f5f0e8;
+  --sage: #3d6651;
+  --sage-light: #5a8a6e;
+  --sage-pale: #dde8e2;
+  --sage-faint: #eef4f0;
+  --gold: #b8965a;
+  --muted: #7a8f83;
+  --border: rgba(61,102,81,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+}
+
+.slide {
+  width: 100%;
+  padding: 80px 88px;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* SLIDE 1 — COVER */
+.s-cover {
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 100vh;
+}
+
+.cover-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 60px;
+}
+.brand-name { font-size: 12px; letter-spacing: 0.18em; text-transform: lowercase; color: var(--sage-light); }
+.brand-x { color: rgba(245,240,232,0.2); font-size: 12px; }
+.brand-client { font-size: 12px; letter-spacing: 0.18em; color: rgba(245,240,232,0.4); }
+
+.cover-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin-bottom: 20px;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--paper);
+  margin-bottom: 28px;
+  max-width: 700px;
+}
+.cover-title em { font-style: italic; color: var(--sage-light); }
+
+.cover-sub {
+  font-size: 15px;
+  color: rgba(245,240,232,0.45);
+  max-width: 480px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.cover-rule {
+  position: absolute;
+  right: 88px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(245,240,232,0.06);
+}
+
+.cover-grid {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 40%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(245,240,232,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,240,232,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.cover-num {
+  position: absolute;
+  bottom: 80px;
+  right: 88px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.03);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* SECTION DIVIDERS */
+.s-divider {
+  min-height: auto;
+  padding: 28px 88px;
+  background: var(--sage-faint);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.divider-dash { width: 32px; height: 1px; background: var(--sage); opacity: 0.4; }
+.divider-label {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage);
+  opacity: 0.6;
+}
+
+/* SLIDE 2 — THEIR REALITY */
+.s-reality { background: var(--paper); min-height: auto; padding-top: 80px; padding-bottom: 80px; }
+
+.slide-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: var(--sage);
+  opacity: 0.5;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.slide-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.slide-title em { font-style: italic; color: var(--sage); }
+
+.slide-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 540px;
+  margin-bottom: 40px;
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+
+/* Reality cards */
+.reality-col { display: flex; flex-direction: column; gap: 0; }
+.reality-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.7;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.reality-label.green { color: var(--sage); }
+
+.reality-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(61,102,81,0.08);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.reality-item:last-child { border-bottom: none; }
+.ri-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(122,143,131,0.4); flex-shrink: 0; margin-top: 7px; }
+.ri-dot.sage { background: var(--sage); opacity: 0.7; }
+.reality-item strong { color: var(--ink); font-weight: 400; }
+
+/* SLIDE 3 — POSITIONING */
+.s-position { background: var(--sage-faint); }
+
+.big-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3.5vw, 36px);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 680px;
+  border-left: 2px solid var(--sage);
+  padding-left: 32px;
+  margin-bottom: 32px;
+}
+.big-quote em { font-style: italic; color: var(--sage); }
+
+.not-box {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  max-width: 440px;
+}
+.not-x { font-size: 11px; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; flex-shrink: 0; margin-top: 2px; }
+.not-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* SLIDE 4 — USE CASES */
+.s-usecases { background: var(--paper); min-height: auto; padding-top: 80px; padding-bottom: 80px; }
+
+.uc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 0; }
+
+.uc-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 28px 28px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.uc-card:hover { border-color: var(--sage-light); }
+
+.uc-sector {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+  opacity: 0.6;
+  margin-bottom: 8px;
+}
+
+.uc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.uc-body {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.uc-what {
+  font-size: 11px;
+  color: var(--sage);
+  letter-spacing: 0.04em;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  line-height: 1.6;
+}
+.uc-what strong { color: var(--ink); font-weight: 400; }
+
+.uc-num-bg {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  color: rgba(61,102,81,0.05);
+  font-weight: 300;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* SLIDE 5 — HOW IT WORKS */
+.s-how { background: var(--ink); color: var(--paper); }
+
+.how-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  color: var(--paper);
+  margin-bottom: 10px;
+  line-height: 1.15;
+}
+.how-title em { font-style: italic; color: var(--sage-light); }
+
+.how-sub {
+  font-size: 14px;
+  color: rgba(245,240,232,0.4);
+  line-height: 1.75;
+  margin-bottom: 48px;
+  max-width: 480px;
+}
+
+.steps { display: flex; gap: 0; }
+.step {
+  flex: 1;
+  padding: 28px 28px;
+  border-right: 1px solid rgba(245,240,232,0.07);
+  position: relative;
+}
+.step:last-child { border-right: none; }
+.step-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--sage-light);
+  opacity: 0.4;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+.step-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--paper);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.step-body {
+  font-size: 12px;
+  color: rgba(245,240,232,0.4);
+  line-height: 1.7;
+}
+
+/* SLIDE 6 — PROOF */
+.s-proof { background: var(--sage-faint); min-height: auto; padding-top: 72px; padding-bottom: 72px; }
+
+.proof-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 36px; }
+.proof-cell {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+}
+.proof-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--sage);
+  margin-bottom: 6px;
+  line-height: 1;
+}
+.proof-label { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.proof-demo { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--sage);
+  border: 1px solid rgba(61,102,81,0.3);
+  padding: 7px 14px;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: background 0.2s;
+  background: white;
+}
+.demo-pill:hover { background: var(--sage-pale); }
+.demo-arrow { font-size: 10px; opacity: 0.5; }
+
+/* SLIDE 7 — CTA */
+.s-cta {
+  background: var(--sage);
+  color: white;
+  align-items: flex-start;
+}
+
+.cta-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 20px;
+}
+
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 20px;
+  max-width: 600px;
+}
+.cta-title em { font-style: italic; opacity: 0.7; }
+
+.cta-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  max-width: 440px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.cta-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cta-name { font-size: 15px; font-weight: 500; color: white; }
+.cta-detail { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+.cta-deco {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  background: rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.cta-deco-inner {
+  position: absolute;
+  right: 88px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 140px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.08);
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .slide { padding: 48px 32px; }
+  .two-col, .three-col, .uc-grid, .proof-row, .steps { grid-template-columns: 1fr; flex-direction: column; }
+  .step { border-right: none; border-bottom: 1px solid rgba(245,240,232,0.07); }
+  .s-divider { padding: 22px 32px; }
+  .cover-rule, .cover-grid, .cta-deco { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="slide s-cover">
+  <div class="cover-grid"></div>
+  <div class="cover-rule"></div>
+  <div class="cover-num">VR</div>
+
+  <div class="cover-brand">
+    <span class="brand-name">majorbeam</span>
+    <span class="brand-x">×</span>
+    <span class="brand-client">Tata Trusts</span>
+  </div>
+
+  <div class="cover-eyebrow">A proposal for decision-support infrastructure</div>
+  <h1 class="cover-title"><em>Virtual Site Visits</em><br>for Program Review & Decision-Making</h1>
+  <p class="cover-sub">Tata Trusts operates across 13 program areas, multiple states, and hundreds of NGO partners. This is how leadership gets ground context through immersive virtual site visits, without the flight.</p>
+</div>
+
+<div class="s-divider">
+  <div class="divider-dash"></div>
+  <span class="divider-label">The problem</span>
+  <div class="divider-dash"></div>
+</div>
+
+<!-- REALITY -->
+<div class="slide s-reality">
+  <div class="slide-num">01 / 05</div>
+  <h2 class="slide-title">You can't be<br><em>everywhere at once.</em></h2>
+  <p class="slide-desc">Operating across health, education, livelihoods, WaSH, and more, across multiple states. Reports describe ground reality. None of them let you experience it. Decisions are made from abstraction, not experience.</p>
+
+  <div class="two-col">
+    <div class="reality-col">
+      <div class="reality-label">What you already have</div>
+      <div class="reality-item"><div class="ri-dot"></div>Thousands of reports, dashboards, and data systems</div>
+      <div class="reality-item"><div class="ri-dot"></div>Documentary films and impact presentations</div>
+      <div class="reality-item"><div class="ri-dot"></div>Site visits, expensive, logistically heavy, rare</div>
+      <div class="reality-item"><div class="ri-dot"></div>Multiple teams interpreting the same abstracted data differently</div>
+    </div>
+    <div class="reality-col">
+      <div class="reality-label green">What's missing</div>
+      <div class="reality-item"><div class="ri-dot sage"></div><strong>Immersive understanding</strong> of the program environment in motion</div>
+      <div class="reality-item"><div class="ri-dot sage"></div><strong>Infrastructure context</strong>, what the building, the clinic, the classroom actually looks like</div>
+      <div class="reality-item"><div class="ri-dot sage"></div><strong>Shared reference point</strong> across leadership, program teams, and trustees</div>
+      <div class="reality-item"><div class="ri-dot sage"></div><strong>Remote validation</strong> of NGO partner ground reality</div>
+    </div>
+  </div>
+</div>
+
+<div class="s-divider">
+  <div class="divider-dash"></div>
+  <span class="divider-label">The shift</span>
+  <div class="divider-dash"></div>
+</div>
+
+<!-- POSITIONING -->
+<div class="slide s-position">
+  <div class="slide-num">02 / 05</div>
+  <div class="big-quote">
+    "A virtual site visit layer, giving Tata Trusts leadership, program teams, and trustees <em>ground context</em> they currently can't access without travel."
+  </div>
+  <div class="not-box">
+    <span class="not-x">Not</span>
+    <span class="not-text">This is not standard storytelling. Tata Trusts already has content. This is <strong>decision-support infrastructure</strong>, a virtual site visit layer designed for VR headsets to plug into your existing review, diligence, and governance workflows.</span>
+  </div>
+</div>
+
+<div class="s-divider">
+  <div class="divider-dash"></div>
+  <span class="divider-label">Specific use cases for Tata Trusts</span>
+  <div class="divider-dash"></div>
+</div>
+
+<!-- USE CASES -->
+<div class="slide s-usecases">
+  <div class="slide-num">03 / 05</div>
+  <h2 class="slide-title">Where this fits<br><em>in your programs</em></h2>
+  <p class="slide-desc">Six use cases mapped to how Tata Trusts actually operates, across your sectors and internal workflows.</p>
+
+  <div class="uc-grid">
+
+    <div class="uc-card">
+      <div class="uc-num-bg">1</div>
+      <div class="uc-sector">Healthcare · WaSH</div>
+      <div class="uc-title">Primary health centre & WASH infrastructure reviews</div>
+      <div class="uc-body">Program teams evaluating PHCs and WASH facilities currently rely on reports and photos. A virtual site visit provides direct spatial context before scale-up or funding decisions.</div>
+      <div class="uc-what"><strong>Who uses it:</strong> Program leads evaluating funding and scale-up decisions</div>
+    </div>
+
+    <div class="uc-card">
+      <div class="uc-num-bg">2</div>
+      <div class="uc-sector">Education · Skill Development</div>
+      <div class="uc-title">School and vocational centre due diligence</div>
+      <div class="uc-body">Due diligence on schools and skill centres relies heavily on proposal decks. Virtual site visits allow leadership to experience the classroom environment in motion before onboarding partners.</div>
+      <div class="uc-what"><strong>Who uses it:</strong> Teams evaluating partner onboarding and infrastructure viability</div>
+    </div>
+
+    <div class="uc-card">
+      <div class="uc-num-bg">3</div>
+      <div class="uc-sector">Livelihoods · Rural Development</div>
+      <div class="uc-title">Farmer and livelihood program site exposure</div>
+      <div class="uc-body">Reviewing remote rural interventions usually requires massive logistical effort. Immersive visits let leadership experience farms and processing units instantly in VR, grounding capital deployment in spatial reality.</div>
+      <div class="uc-what"><strong>Who uses it:</strong> Leadership assessing capital deployment and state MoUs</div>
+    </div>
+
+    <div class="uc-card">
+      <div class="uc-num-bg">4</div>
+      <div class="uc-sector">Governance · Internal Alignment</div>
+      <div class="uc-title">Shared reference for program review meetings</div>
+      <div class="uc-body">Text-based field reports lead to fragmented interpretations. Opening a synchronized virtual site visit during review meetings provides a concrete, single source of spatial truth.</div>
+      <div class="uc-what"><strong>Who uses it:</strong> Cross-functional teams driving internal alignment</div>
+    </div>
+
+    <div class="uc-card">
+      <div class="uc-num-bg">5</div>
+      <div class="uc-sector">Trustee Communication</div>
+      <div class="uc-title">Board-level program exposure without travel</div>
+      <div class="uc-body">Board members cannot physically visit every site. Curated virtual site visits offer high-impact ground exposure for programs under review. It provides meaning without the travel demand.</div>
+      <div class="uc-what"><strong>Who uses it:</strong> Trustees reviewing approvals and strategic briefings</div>
+    </div>
+
+    <div class="uc-card">
+      <div class="uc-num-bg">6</div>
+      <div class="uc-sector">Disaster Relief · Environment</div>
+      <div class="uc-title">Rapid remote assessment of intervention sites</div>
+      <div class="uc-body">Post-intervention assessment requires verified documentation. Cinematic VR captures generate a persistent, shareable record of restored sites for seamless MoU reporting and accountability.</div>
+      <div class="uc-what"><strong>Who uses it:</strong> Teams managing government reporting and donor accountability</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="s-divider">
+  <div class="divider-dash"></div>
+  <span class="divider-label">How it works</span>
+  <div class="divider-dash"></div>
+</div>
+
+<!-- HOW -->
+<div class="slide s-how">
+  <div class="slide-num" style="color: rgba(245,240,232,0.35);">04 / 05</div>
+  <h2 class="how-title">Built for the boardroom.<br><em>Ideal in VR, accessible anywhere.</em></h2>
+  <p class="how-sub">We capture the program site in 360° motion and produce a spatial briefing. Best experienced in a VR headset for total immersion, but shareable as a secure link for browser viewing.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <div class="step-title">Cinematic capture</div>
+      <div class="step-body">Our team deploys specialized 360° camera rigs to program locations, capturing high-resolution spatial video of health centres, farms, and classrooms in active use.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <div class="step-title">Edit & integrate data</div>
+      <div class="step-body">We edit the 360° footage into a concise briefing and anchor motion-tracked graphics into the scene. Program data, field notes, and context appear directly alongside the infrastructure as the video plays.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <div class="step-title">The VR experience</div>
+      <div class="step-body">Files are optimized for native VR headsets. This is the ideal deployment for boardroom executives, locking in focus and allowing them to fully immerse themselves in the field environment.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">04</div>
+      <div class="step-title">Browser fallback</div>
+      <div class="step-body">For regional teams or quick reference, the visit is hosted securely and shared via a single URL. Viewers can look around using any phone, tablet, or desktop.</div>
+    </div>
+  </div>
+</div>
+
+<div class="s-divider">
+  <div class="divider-dash"></div>
+  <span class="divider-label">Proof</span>
+  <div class="divider-dash"></div>
+</div>
+
+<!-- PROOF -->
+<div class="slide s-proof">
+  <div class="slide-num">05 / 05</div>
+  <h2 class="slide-title">Already deployed<br><em>at institutional scale</em></h2>
+  <p class="slide-desc">Virtual site visits delivered for government, impact, and industry clients at the highest levels.<br><br><strong>Used in high-stakes institutional, investor, and decision-making environments.</strong></p>
+
+  <div class="proof-row">
+    <div class="proof-cell">
+      <div class="proof-big">WEF</div>
+      <div class="proof-label">VR film for Govt. of Telangana, used annually at the World Economic Forum, Davos</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-big">VP</div>
+      <div class="proof-label">MPEDA Shrimp Production VR film, unveiled with the Vice President of India</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-big">NGO</div>
+      <div class="proof-label">Impact VR for LGTVP India</div>
+    </div>
+  </div>
+
+  <div class="proof-demo">
+    <span style="font-size:11px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; align-self:center;">Live demos →</span>
+    <a class="demo-pill" href="https://www.youtube.com/watch?v=YeoUtUXy7TU" target="_blank">Telangana WEF VR <span class="demo-arrow">↗</span></a>
+    <a class="demo-pill" href="https://www.youtube.com/watch?v=dAs4vW5Kh6U" target="_blank">MPEDA Shrimp VR <span class="demo-arrow">↗</span></a>
+    <a class="demo-pill" href="https://www.youtube.com/watch?t=8&v=YVd2-_gNk-0&feature=youtu.be" target="_blank">LGTVP India VR <span class="demo-arrow">↗</span></a>
+    <a class="demo-pill" href="https://www.youtube.com/watch?v=ZMu2Y_pLPa8" target="_blank">ITC VR <span class="demo-arrow">↗</span></a>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="slide s-cta">
+  <div class="cta-deco"></div>
+  <div class="cta-deco-inner">→</div>
+
+  <div class="cta-eyebrow">Proposed next step</div>
+  <h2 class="cta-title">Start with<br><em>one virtual site visit.</em></h2>
+  <p class="cta-sub">A pilot virtual site visit, one site, one program area. We film it, produce the VR experience, and present it back to your team. This helps evaluate where it fits within your existing review and governance workflows.</p>
+
+  <div class="cta-contact">
+    <div class="cta-name">majorbeam</div>
+    <div class="cta-detail">Navi Mumbai · majorbeam.in</div>
+  </div>
+</div>
+
+</body>
+</html>
